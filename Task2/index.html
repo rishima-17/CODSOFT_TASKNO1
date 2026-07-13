@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TripGen AI | Smart Travel Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header id="home">
+
+        <nav class="navbar">
+
+            <div class="logo">
+
+                <i class="fa-solid fa-plane-departure"></i>
+
+                TripGen AI
+
+            </div>
+
+            <ul class="nav-links">
+
+                <li><a href="#home">Home</a></li>
+
+                <li><a href="#features">Features</a></li>
+
+                <li><a href="#destinations">Destinations</a></li>
+
+                <li><a href="#reviews">Reviews</a></li>
+
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+            <div class="buttons">
+
+                <button class="login"
+                    onclick="alert('Login feature coming soon!')">
+
+                    Login
+
+                </button>
+
+                <button class="signup"
+                    onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+
+                    Get Started
+
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <h1>
+
+                Plan Your
+
+                <br>
+
+                <span id="typing"></span>
+
+                <br>
+
+                <span class="ai-text">
+
+                    with AI
+
+                </span>
+
+            </h1>
+
+            <p>
+
+                Discover personalized itineraries,
+                budget-friendly travel,
+                hotel recommendations,
+                and unforgettable adventures
+                powered by Artificial Intelligence.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <button
+                    onclick="document.getElementById('destinations').scrollIntoView({behavior:'smooth'})">
+
+                    Start Planning
+
+                </button>
+
+                <button class="outline"
+                    onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+
+                    Explore
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="images/hero.png" alt="Travel">
+
+        </div>
+
+    </section>
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats">
+
+        <div class="stat-box">
+
+            <h2>10K+</h2>
+
+            <p>Happy Travelers</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h2>150+</h2>
+
+            <p>Countries Covered</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h2>4.9★</h2>
+
+            <p>User Rating</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h2>24/7</h2>
+
+            <p>AI Support</p>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+
+    <section id="features" class="features">
+
+        <h2>
+
+            Why Choose TripGen AI?
+
+        </h2>
+
+        <div class="feature-container">
+
+            <div class="card">
+
+                <i class="fa-solid fa-map-location-dot"></i>
+
+                <h3>Smart Itinerary</h3>
+
+                <p>
+
+                    AI creates personalized travel plans based on your interests.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                <h3>Budget Planner</h3>
+
+                <p>
+
+                    Travel smarter by managing your expenses with AI insights.
+
+                </p>
+
+            </div>
+                        <div class="card">
+
+                <i class="fa-solid fa-hotel"></i>
+
+                <h3>Hotel Finder</h3>
+
+                <p>
+
+                    Discover top-rated hotels that match your budget and travel style.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-utensils"></i>
+
+                <h3>Food Guide</h3>
+
+                <p>
+
+                    Explore famous local dishes and the best restaurants nearby.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= DESTINATIONS ================= -->
+
+    <section id="destinations" class="destinations">
+
+        <h2>Explore Popular Destinations</h2>
+
+        <p class="destination-subtitle">
+
+            Discover the world's most loved destinations with AI-powered recommendations.
+
+        </p>
+
+        <div class="destination-container">
+
+            <!-- Bali -->
+
+            <div class="place">
+
+                <img src="images/bali.jpg" alt="Bali">
+
+                <div class="place-content">
+
+                    <h3>🏝️ Bali</h3>
+
+                    <p>
+
+                        Beautiful beaches, temples, waterfalls and luxury resorts for the perfect vacation.
+
+                    </p>
+
+                    <button onclick="alert('Bali itinerary coming soon!')">
+
+                        Explore
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Paris -->
+
+            <div class="place">
+
+                <img src="images/paris.jpg" alt="Paris">
+
+                <div class="place-content">
+
+                    <h3>🗼 Paris</h3>
+
+                    <p>
+
+                        Visit the Eiffel Tower and enjoy the romantic beauty of Paris.
+
+                    </p>
+
+                    <button onclick="alert('Paris itinerary coming soon!')">
+
+                        Explore
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Tokyo -->
+
+            <div class="place">
+
+                <img src="images/tokyo.jpg" alt="Tokyo">
+
+                <div class="place-content">
+
+                    <h3>🗻 Tokyo</h3>
+
+                    <p>
+
+                        Experience futuristic technology, anime culture and Japanese traditions.
+
+                    </p>
+
+                    <button onclick="alert('Tokyo itinerary coming soon!')">
+
+                        Explore
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Dubai -->
+
+            <div class="place">
+
+                <img src="images/dubai.jpg" alt="Dubai">
+
+                <div class="place-content">
+
+                    <h3>🏜️ Dubai</h3>
+
+                    <p>
+
+                        Explore luxury shopping, desert safari and iconic skyscrapers.
+
+                    </p>
+
+                    <button onclick="alert('Dubai itinerary coming soon!')">
+
+                        Explore
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+
+    <section id="reviews" class="testimonials">
+
+        <h2>
+
+            What Our Travelers Say
+
+        </h2>
+
+        <p class="testimonial-subtitle">
+
+            Thousands of happy travelers trust TripGen AI.
+
+        </p>
+
+        <div class="testimonial-container">
+
+            <div class="review-card">
+
+                <img src="https://i.pravatar.cc/100?img=12" alt="Sarah">
+
+                <h3>Sarah Johnson</h3>
+
+                <div class="stars">
+
+                    ⭐⭐⭐⭐⭐
+
+                </div>
+
+                <p>
+
+                    "TripGen AI planned my Europe vacation perfectly. Everything was organized beautifully."
+
+                </p>
+
+            </div>
+
+            <div class="review-card">
+
+                <img src="https://i.pravatar.cc/100?img=32" alt="David">
+
+                <h3>David Wilson</h3>
+
+                <div class="stars">
+
+                    ⭐⭐⭐⭐⭐
+
+                </div>
+
+                <p>
+
+                    "Amazing recommendations and budget planning. I saved both time and money."
+
+                </p>
+
+            </div>
+
+            <div class="review-card">
+
+                <img src="https://i.pravatar.cc/100?img=48" alt="Emily">
+
+                <h3>Emily Brown</h3>
+
+                <div class="stars">
+
+                    ⭐⭐⭐⭐⭐
+
+                </div>
+
+                <p>
+
+                    "The hotel suggestions and itinerary were absolutely perfect. Highly recommended!"
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+        <!-- ================= CALL TO ACTION ================= -->
+
+    <section class="cta" id="contact">
+
+        <h2>
+
+            Ready for Your Next Adventure?
+
+        </h2>
+
+        <p>
+
+            Join thousands of travelers who trust TripGen AI to plan unforgettable trips around the world.
+
+        </p>
+
+        <button onclick="alert('Thank you for choosing TripGen AI!')">
+
+            Get Started Now
+
+        </button>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- Company -->
+
+            <div class="footer-logo">
+
+                <h2>
+
+                    <i class="fa-solid fa-plane-departure"></i>
+
+                    TripGen AI
+
+                </h2>
+
+                <p>
+
+                    Your AI-powered travel companion for smarter,
+                    faster and unforgettable journeys around the world.
+
+                </p>
+
+            </div>
+
+            <!-- Quick Links -->
+
+            <div class="footer-links">
+
+                <h3>
+
+                    Quick Links
+
+                </h3>
+
+                <a href="#home">Home</a>
+
+                <a href="#features">Features</a>
+
+                <a href="#destinations">Destinations</a>
+
+                <a href="#reviews">Reviews</a>
+
+                <a href="#contact">Contact</a>
+
+            </div>
+
+            <!-- Contact -->
+
+            <div class="footer-contact">
+
+                <h3>
+
+                    Contact Us
+
+                </h3>
+
+                <p>
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    support@tripgenai.com
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    +91 98765 43210
+
+                </p>
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Chennai, Tamil Nadu, India
+
+                </p>
+
+            </div>
+
+            <!-- Social -->
+
+            <div class="footer-social">
+
+                <h3>
+
+                    Follow Us
+
+                </h3>
+
+                <div class="social-icons">
+
+                    <a href="#">
+
+                        <i class="fab fa-facebook-f"></i>
+
+                    </a>
+
+                    <a href="#">
+
+                        <i class="fab fa-instagram"></i>
+
+                    </a>
+
+                    <a href="#">
+
+                        <i class="fab fa-x-twitter"></i>
+
+                    </a>
+
+                    <a href="#">
+
+                        <i class="fab fa-linkedin-in"></i>
+
+                    </a>
+
+                    <a href="#">
+
+                        <i class="fab fa-github"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <p class="copyright">
+
+            © 2026 TripGen AI | Designed by <strong>Rishima</strong>
+
+        </p>
+
+    </footer>
+
+    <!-- ================= TYPING ANIMATION ================= -->
+
+    <script>
+
+       const words = [
+
+    "Dream Vacation",
+
+    "Adventure Trip",
+
+    "Beach Escape",
+
+    "Mountain Journey",
+
+    "World Tour"
+
+];
+
+        let wordIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        const typing = document.getElementById("typing");
+
+        function typeEffect() {
+
+            const current = words[wordIndex];
+
+            if (!deleting) {
+
+                typing.textContent = current.substring(0, charIndex++);
+
+                if (charIndex > current.length) {
+
+                    deleting = true;
+
+                    setTimeout(typeEffect, 1500);
+
+                    return;
+
+                }
+
+            } else {
+
+                typing.textContent = current.substring(0, charIndex--);
+
+                if (charIndex < 0) {
+
+                    deleting = false;
+
+                    wordIndex++;
+
+                    if (wordIndex >= words.length) {
+
+                        wordIndex = 0;
+
+                    }
+
+                }
+
+            }
+
+            setTimeout(typeEffect, deleting ? 60 : 120);
+
+        }
+
+        typeEffect();
+
+    </script>
+
+</body>
+
+</html>
