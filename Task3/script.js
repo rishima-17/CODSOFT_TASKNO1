@@ -1,47 +1,46 @@
-/*==========================
-    ELEMENTS
-===========================*/
+/*=====================================
+ ELEMENTS
+======================================*/
 
 const display = document.getElementById("display");
 const historyList = document.getElementById("historyList");
-const themeBtn = document.getElementById("themeBtn");
-const clock = document.getElementById("clock");
 
-/*==========================
-    LIVE CLOCK
-===========================*/
-
-function updateClock() {
-
-    const now = new Date();
-
-    clock.innerHTML = now.toLocaleTimeString([],{
-        hour:"2-digit",
-        minute:"2-digit",
-        second:"2-digit"
-    });
-
-}
-
-setInterval(updateClock,1000);
-
-updateClock();
-
-/*==========================
-    DISPLAY FUNCTIONS
-===========================*/
+/*=====================================
+ APPEND VALUE
+======================================*/
 
 function append(value){
+
+    const operators = ['+','-','*','/','%'];
+
+    const lastChar = display.value.slice(-1);
+
+    if(operators.includes(lastChar) && operators.includes(value)){
+
+        display.value =
+        display.value.slice(0,-1) + value;
+
+        return;
+
+    }
 
     display.value += value;
 
 }
 
+/*=====================================
+ CLEAR DISPLAY
+======================================*/
+
 function clearDisplay(){
 
-    display.value="";
+    display.value = "";
 
 }
+
+/*=====================================
+ DELETE LAST
+======================================*/
 
 function deleteLast(){
 
@@ -49,43 +48,41 @@ function deleteLast(){
 
 }
 
-/*==========================
-    SPECIAL FUNCTIONS
-===========================*/
-
-function percentage(){
-
-    if(display.value==="") return;
-
-    display.value = parseFloat(display.value)/100;
-
-}
-
-function square(){
-
-    if(display.value==="") return;
-
-    display.value =
-    Math.pow(parseFloat(display.value),2);
-
-}
+/*=====================================
+ SQUARE ROOT
+======================================*/
 
 function squareRoot(){
 
     if(display.value==="") return;
 
     display.value =
-    Math.sqrt(parseFloat(display.value));
+    Math.sqrt(Number(display.value));
 
 }
+
+/*=====================================
+ SQUARE
+======================================*/
+
+function square(){
+
+    if(display.value==="") return;
+
+    display.value =
+    Math.pow(Number(display.value),2);
+
+}
+
+/*=====================================
+ RECIPROCAL
+======================================*/
 
 function reciprocal(){
 
     if(display.value==="") return;
 
-    let number = parseFloat(display.value);
-
-    if(number===0){
+    if(Number(display.value)===0){
 
         display.value="Error";
 
@@ -93,205 +90,179 @@ function reciprocal(){
 
     }
 
-    display.value = 1/number;
+    display.value =
+    1/Number(display.value);
 
 }
 
-function toggleSign(){
+/*=====================================
+ CALCULATE
+======================================*/
+
+function calculate(){
 
     if(display.value==="") return;
 
-    display.value =
-    parseFloat(display.value)*-1;
-
-}
-
-/*==========================
-    HISTORY
-===========================*/
-
-function addHistory(text){
-
-    const item=document.createElement("div");
-
-    item.innerHTML=text;
-
-    historyList.prepend(item);
-
-}
-
-function clearHistory(){
-
-    historyList.innerHTML=
-    "<p class='empty-history'>No calculations yet...</p>";
-
-}
-/*==========================
-    CALCULATE
-===========================*/
-
-function calculate() {
-
-    if (display.value === "") return;
-
-    try {
+    try{
 
         let expression = display.value;
-        let result = eval(expression);
 
-        if (!isFinite(result)) {
-            throw Error();
-        }
+        expression = expression
+        .replace(/÷/g,"/")
+        .replace(/×/g,"*");
 
-        addHistory(`${expression} = ${result}`);
+        const result = eval(expression);
 
-        saveHistory(`${expression} = ${result}`);
+        addHistory(display.value + " = " + result);
 
         display.value = result;
 
     }
-    catch {
+
+    catch{
 
         display.value = "Error";
-
-        setTimeout(() => {
-
-            display.value = "";
-
-        },1500);
 
     }
 
 }
+/*=====================================
+ HISTORY
+======================================*/
 
-/*==========================
-    THEME TOGGLE
-===========================*/
+function addHistory(item){
 
-themeBtn.addEventListener("click",()=>{
+    if(historyList.querySelector(".empty-history")){
+
+        historyList.innerHTML = "";
+
+    }
+
+    const div = document.createElement("div");
+
+    div.textContent = item;
+
+    historyList.prepend(div);
+
+}
+
+/*=====================================
+ CLEAR HISTORY
+======================================*/
+
+function clearHistory(){
+
+    historyList.innerHTML =
+    '<p class="empty-history">No calculations yet...</p>';
+
+}
+
+/*=====================================
+ THEME TOGGLE
+======================================*/
+
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", function(){
 
     document.body.classList.toggle("light");
 
     if(document.body.classList.contains("light")){
 
-        themeBtn.innerHTML="☀️";
-
-        localStorage.setItem("theme","light");
+        themeBtn.innerHTML = "☀️";
 
     }
+
     else{
 
-        themeBtn.innerHTML="🌙";
-
-        localStorage.setItem("theme","dark");
+        themeBtn.innerHTML = "🌙";
 
     }
 
 });
 
-/*==========================
-    LOAD THEME
-===========================*/
+/*=====================================
+ LIVE CLOCK
+======================================*/
 
-window.addEventListener("load",()=>{
+function updateClock(){
 
-    let savedTheme=localStorage.getItem("theme");
+    const now = new Date();
 
-    if(savedTheme==="light"){
+    const time = now.toLocaleTimeString("en-IN",{
 
-        document.body.classList.add("light");
+        hour:"2-digit",
 
-        themeBtn.innerHTML="☀️";
+        minute:"2-digit",
 
-    }
+        second:"2-digit",
 
-    loadHistory();
-
-});
-
-/*==========================
-    LOCAL STORAGE
-===========================*/
-
-function saveHistory(text){
-
-    let history =
-    JSON.parse(localStorage.getItem("history")) || [];
-
-    history.unshift(text);
-
-    if(history.length>10){
-
-        history.pop();
-
-    }
-
-    localStorage.setItem("history",
-    JSON.stringify(history));
-
-}
-
-function loadHistory(){
-
-    let history =
-    JSON.parse(localStorage.getItem("history")) || [];
-
-    historyList.innerHTML="";
-
-    if(history.length===0){
-
-        historyList.innerHTML=
-        "<p class='empty-history'>No calculations yet...</p>";
-
-        return;
-
-    }
-
-    history.forEach(item=>{
-
-        let div=document.createElement("div");
-
-        div.innerHTML=item;
-
-        historyList.appendChild(div);
+        hour12:true
 
     });
 
-}
-
-/*==========================
-    CLEAR HISTORY
-===========================*/
-
-function clearHistory(){
-
-    historyList.innerHTML=
-    "<p class='empty-history'>No calculations yet...</p>";
-
-    localStorage.removeItem("history");
+    document.getElementById("clock").innerHTML = time;
 
 }
 
-/*==========================
-    KEYBOARD SUPPORT
-===========================*/
+updateClock();
 
-document.addEventListener("keydown",(e)=>{
+setInterval(updateClock,1000);
+/*=====================================
+ KEYBOARD SUPPORT
+======================================*/
 
-    const key=e.key;
+document.addEventListener("keydown", function (e) {
 
-    if((key>="0" && key<="9") ||
-        key=="+" ||
-        key=="-" ||
-        key=="*" ||
-        key=="/" ||
-        key=="." ){
+    const key = e.key;
 
-        display.value+=key;
+    // Numbers
+    if (!isNaN(key)) {
+
+        append(key);
 
     }
 
-    else if(key=="Enter"){
+    // Decimal
+    else if (key === ".") {
+
+        append(".");
+
+    }
+
+    // Operators
+    else if (key === "+") {
+
+        append("+");
+
+    }
+
+    else if (key === "-") {
+
+        append("-");
+
+    }
+
+    else if (key === "*") {
+
+        append("*");
+
+    }
+
+    else if (key === "/") {
+
+        append("/");
+
+    }
+
+    else if (key === "%") {
+
+        append("%");
+
+    }
+
+    // Calculate
+    else if (key === "Enter") {
 
         e.preventDefault();
 
@@ -299,13 +270,15 @@ document.addEventListener("keydown",(e)=>{
 
     }
 
-    else if(key=="Backspace"){
+    // Delete Last Character
+    else if (key === "Backspace") {
 
         deleteLast();
 
     }
 
-    else if(key=="Delete" || key=="Escape"){
+    // Clear Display
+    else if (key === "Escape" || key === "Delete") {
 
         clearDisplay();
 
@@ -313,22 +286,26 @@ document.addEventListener("keydown",(e)=>{
 
 });
 
-/*==========================
-    BUTTON CLICK EFFECT
-===========================*/
+/*=====================================
+ PREVENT INVALID RESULT
+======================================*/
 
-document.querySelectorAll("button").forEach(btn=>{
+window.addEventListener("error", function () {
 
-    btn.addEventListener("click",()=>{
-
-        btn.style.transform="scale(.9)";
-
-        setTimeout(()=>{
-
-            btn.style.transform="";
-
-        },100);
-
-    });
+    display.value = "Error";
 
 });
+
+/*=====================================
+ AUTO FOCUS
+======================================*/
+
+window.onload = function () {
+
+    display.focus();
+
+};
+
+/*=====================================
+ END OF SCRIPT
+======================================*/

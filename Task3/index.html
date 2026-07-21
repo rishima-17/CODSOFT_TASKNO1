@@ -1,13 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Smart Calculator</title>
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -16,175 +21,166 @@
 
 <body>
 
-<div class="calculator">
+<div class="container">
 
-    <!-- Header -->
+    <div class="calculator">
 
-    <div class="header">
+        <!--================ HEADER ================-->
 
-        <h2>🧮 Smart Calculator</h2>
+        <div class="header">
 
-        <button id="themeBtn" title="Toggle Theme">
-            🌙
-        </button>
+            <div>
 
-    </div>
+                <h2>🧮 Smart Calculator</h2>
 
-    <!-- Clock -->
+                <p class="subtitle">Professional Web Calculator</p>
 
-    <div class="clock" id="clock"></div>
+            </div>
 
-    <!-- Display -->
+            <button id="themeBtn" title="Toggle Theme">
 
-    <input
-        type="text"
-        id="display"
-        readonly
-        placeholder="0"
-    >
+                🌙
 
-    <!-- Buttons -->
-
-    <div class="buttons">
-
-        <!-- Row 1 -->
-
-        <button class="operator" onclick="clearDisplay()">
-            AC
-        </button>
-
-        <button class="operator" onclick="deleteLast()">
-            DEL
-        </button>
-
-        <button class="operator" onclick="percentage()">
-            %
-        </button>
-
-        <button class="operator" onclick="append('/')">
-            ÷
-        </button>
-
-        <!-- Row 2 -->
-
-        <button onclick="squareRoot()">
-            √
-        </button>
-
-        <button onclick="square()">
-            x²
-        </button>
-
-        <button onclick="reciprocal()">
-            1/x
-        </button>
-
-        <button class="operator" onclick="append('*')">
-            ×
-        </button>
-
-        <!-- Row 3 -->
-
-        <button onclick="append('7')">
-            7
-        </button>
-
-        <button onclick="append('8')">
-            8
-        </button>
-
-        <button onclick="append('9')">
-            9
-        </button>
-
-        <button class="operator" onclick="append('-')">
-            −
-        </button>
-
-        <!-- Row 4 -->
-
-        <button onclick="append('4')">
-            4
-        </button>
-
-        <button onclick="append('5')">
-            5
-        </button>
-
-        <button onclick="append('6')">
-            6
-        </button>
-
-        <button class="operator" onclick="append('+')">
-            +
-        </button>
-                <!-- Row 5 -->
-
-        <button onclick="append('1')">
-            1
-        </button>
-
-        <button onclick="append('2')">
-            2
-        </button>
-
-        <button onclick="append('3')">
-            3
-        </button>
-
-        <button onclick="toggleSign()">
-            ±
-        </button>
-
-        <!-- Row 6 -->
-
-        <button onclick="append('0')">
-            0
-        </button>
-
-        <button onclick="append('.')">
-            .
-        </button>
-
-        <button class="equal" onclick="calculate()">
-            =
-        </button>
-
-    </div>
-
-    <!-- History Section -->
-
-    <div class="history">
-
-        <div class="history-header">
-
-            <h3>📝 History</h3>
-
-            <button
-                class="clearHistory"
-                onclick="clearHistory()">
-                Clear
             </button>
 
         </div>
 
-        <div id="historyList">
+        <!--================ CLOCK ================-->
 
-            <p class="empty-history">
-                No calculations yet...
-            </p>
+        <div class="clock">
+
+            <span id="clock">00:00:00</span>
 
         </div>
 
-    </div>
+        <!--================ DISPLAY ================-->
 
-    <!-- Footer -->
+        <div class="display-box">
 
-    <div class="footer">
+            <input
+                type="text"
+                id="display"
+                placeholder="0"
+                readonly>
 
-        <p>
-            Smart Calculator
-        </p>
+        </div>
+
+        <!--================ BUTTONS ================-->
+
+        <div class="buttons">
+
+            <!-- Row 1 -->
+
+            <button class="special" onclick="clearDisplay()">AC</button>
+
+            <button class="special" onclick="deleteLast()">DEL</button>
+
+            <button class="operator" onclick="append('%')">%</button>
+
+            <button class="operator" onclick="append('/')">÷</button>
+
+            <!-- Row 2 -->
+
+            <button onclick="squareRoot()">√</button>
+
+            <button onclick="square()">x²</button>
+
+            <button onclick="reciprocal()">1/x</button>
+
+            <button class="operator" onclick="append('*')">×</button>
+
+            <!-- Row 3 -->
+
+            <button onclick="append('7')">7</button>
+
+            <button onclick="append('8')">8</button>
+
+            <button onclick="append('9')">9</button>
+
+            <button class="operator" onclick="append('-')">−</button>
+
+            <!-- Row 4 -->
+
+            <button onclick="append('4')">4</button>
+
+            <button onclick="append('5')">5</button>
+
+            <button onclick="append('6')">6</button>
+
+            <button class="operator" onclick="append('+')">+</button>
+                        <!--================ ROW 5 ================-->
+
+            <button onclick="append('1')">1</button>
+
+            <button onclick="append('2')">2</button>
+
+            <button onclick="append('3')">3</button>
+
+            <button class="equal"
+                    onclick="calculate()">
+
+                =
+
+            </button>
+
+            <!--================ ROW 6 ================-->
+
+            <button class="zero"
+                    onclick="append('0')">
+
+                0
+
+            </button>
+
+            <button onclick="append('.')">
+
+                .
+
+            </button>
+
+        </div>
+
+        <!--================ HISTORY ================-->
+
+        <div class="history">
+
+            <div class="history-header">
+
+                <h3>📝 Calculation History</h3>
+
+                <button class="clear-history"
+                        onclick="clearHistory()">
+
+                    Clear
+
+                </button>
+
+            </div>
+
+            <div id="historyList">
+
+                <p class="empty-history">
+
+                    No calculations yet...
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!--================ FOOTER ================-->
+
+        <div class="footer">
+
+            <p>
+
+                © 2026 Smart Calculator |
+                Built with HTML • CSS • JavaScript
+
+            </p>
+
+        </div>
 
     </div>
 
@@ -193,4 +189,5 @@
 <script src="script.js"></script>
 
 </body>
+
 </html>
